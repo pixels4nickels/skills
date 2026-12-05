@@ -16,6 +16,17 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 
 Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone.
 
+## Closing work that needs QA
+
+**Close after QA: yes.** _(Set to `no` if merged work needs no separate verification; then closing keywords such as `Closes #N` are fine.)_
+
+When set to `yes`, landing code does not finish an issue; a tester verifying the built or deployed result does:
+
+- **Reference, don't close**: in commit messages and PR bodies, write `Refs #N`, never a closing keyword (`Closes`, `Fixes`, `Resolves`), so a merge can't auto-close the issue before it is tested.
+- **Hand over for QA**: when the work lands, comment on the issue with what landed (commit or PR link), how to get the build, and what to check against its acceptance criteria. Leave the issue open and its checklist unticked: a merge doesn't tick acceptance boxes.
+- **Close after verification**: once QA confirms the build, tick the checklist items that were verified (`gh issue edit <number> --body-file ...` with the updated body), comment the verification result, then close as in **Close** above.
+- **QA fails**: leave the issue open and comment what failed and on which build; the fix references the same issue with `Refs #N`.
+
 File issues only into the user's own repo. Never file into `mattpocock/skills` (the repo these skills come from) unless the user owns it. In a fork, `gh` can default to the upstream parent, so before the first `gh issue create` of a session, check the target with `gh repo view --json nameWithOwner` and confirm it with the user if it is not their repo.
 
 ## Pull requests as a triage surface

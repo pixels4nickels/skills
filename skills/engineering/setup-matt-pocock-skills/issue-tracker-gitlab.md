@@ -14,6 +14,17 @@ Issues and specs for this repo live as GitLab issues. Use the [`glab`](https://g
 
 Infer the repo from `git remote -v`; `glab` does this automatically when run inside a clone.
 
+## Closing work that needs QA
+
+**Close after QA: yes.** _(Set to `no` if merged work needs no separate verification; then closing patterns such as `Closes #N` are fine.)_
+
+When set to `yes`, landing code does not finish an issue; a tester verifying the built or deployed result does:
+
+- **Reference, don't close**: in commit messages and MR descriptions, write `Refs #N`, never a closing pattern (`Closes`, `Fixes`, `Resolves`, `Implements`), so a merge can't auto-close the issue before it is tested.
+- **Hand over for QA**: when the work lands, note on the issue what landed (commit or MR link), how to get the build, and what to check against its acceptance criteria. Leave the issue open and its checklist unticked: a merge doesn't tick acceptance boxes.
+- **Close after verification**: once QA confirms the build, tick the checklist items that were verified (`glab issue update <number> --description ...` with the updated description), note the verification result, then close as in **Close** above.
+- **QA fails**: leave the issue open and note what failed and on which build; the fix references the same issue with `Refs #N`.
+
 ## Merge requests as a triage surface
 
 **MRs as a request surface: no.** _(Set to `yes` if this repo treats external merge requests as feature requests; `/triage` reads this flag.)_
